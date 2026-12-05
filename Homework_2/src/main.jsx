@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, NavLink, Outlet, Route, Routes } from 'react-router';
+import { BrowserRouter, NavLink, Outlet, Route, Routes, useParams } from 'react-router';
 
 const players = [{ id: 'himass', name: 'Himass' }, { id: 'tanvuu', name: 'TanVuu' }];
 
@@ -19,7 +19,23 @@ function DossierLayout() {
 }
 
 function DossierPlaceholder() {
-  return <p>Select a player dossier. Case details are pending.</p>;
+  return <p>Select a player dossier.</p>;
+}
+
+function DossierDetail() {
+  const { playerID } = useParams();
+  const player = players.find((item) => item.id === playerID);
+  if (!player) return <p role="alert">404: Player dossier not found.</p>;
+
+  return (
+    <section>
+      <h2>{player.name}</h2>
+      <dl>
+        <dt>Player</dt><dd>{player.name}</dd>
+        <dt>Case details</dt><dd>Pending specification</dd>
+      </dl>
+    </section>
+  );
 }
 
 createRoot(document.getElementById('root')).render(
@@ -28,7 +44,7 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path="/" element={<DossierLayout />}>
           <Route index element={<DossierPlaceholder />} />
-          <Route path="dossier/:playerID" element={<DossierPlaceholder />} />
+          <Route path="dossier/:playerID" element={<DossierDetail />} />
         </Route>
       </Routes>
     </BrowserRouter>
