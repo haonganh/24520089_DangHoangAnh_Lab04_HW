@@ -6,7 +6,7 @@ The supplied images do not define the case facts, appeal fields, validation rule
 
 ## Planned commits
 
-- [ ] **01 — `chore: initialize the tribunal application`**
+- [x] **01 — `chore: initialize the tribunal application`**
   - Set up a React frontend with React Router v7 and an Express backend. Add development commands and a minimal entry page.
   - Verify that both processes start and the frontend opens through its normal development URL.
 
