@@ -32,7 +32,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Agreed scoring formula: start at 0, add 2 for each right swipe, and subtract 1 for each left swipe.
   - Verify that the two directions have the expected different effects and undo restores the exact previous score.
 
-- [ ] **07 — `feat: connect Express to MongoDB with Mongoose 8`**
+- [x] **07 — `feat: connect Express to MongoDB with Mongoose 8`**
   - Set up the Express server, read the MongoDB URI from the environment, and connect with Mongoose 8 using `async/await`. Define a model that can preserve queue and undo order for a saved session.
   - Verify that the server starts against a working MongoDB instance and reports a connection failure when the database is unavailable.
 
