@@ -14,7 +14,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Add a shared swipe operation that takes a direction, removes the front card, and produces a record with the card and its direction. Render the next card or the empty-deck state.
   - Verify that successive swipes process cards in order and a swipe on an empty queue leaves state unchanged.
 
-- [ ] **03 — `feat: add a LIFO undo stack`**
+- [x] **03 — `feat: add a LIFO undo stack`**
   - Push each successful swipe record onto a dedicated stack. Wire the undo control to pop the latest record and return its card to the front of the queue.
   - Swipe A, then B. Verify that undo restores B first, then A, and that another undo leaves the restored queue unchanged.
 

@@ -20,6 +20,7 @@ const cards = [
 ];
 
 const cardQueue = [...cards];
+const undoStack = [];
 const cardElement = document.querySelector('.profile-card');
 const cardPosition = document.querySelector('#card-position');
 const profileName = document.querySelector('#profile-name');
@@ -27,6 +28,7 @@ const profileCity = document.querySelector('#profile-city');
 const profileBio = document.querySelector('#profile-bio');
 const emptyDeck = document.querySelector('#empty-deck');
 const swipeButtons = document.querySelectorAll('[data-direction]');
+const undoButton = document.querySelector('#undo-swipe');
 
 function renderCard(card, position, total) {
   cardElement.dataset.cardId = card.id;
@@ -44,6 +46,7 @@ function renderDeck() {
   swipeButtons.forEach((button) => {
     button.disabled = isEmpty;
   });
+  undoButton.disabled = undoStack.length === 0;
 
   if (currentCard) {
     const position = cards.length - cardQueue.length + 1;
@@ -57,12 +60,25 @@ function swipeCard(direction) {
   }
 
   const card = cardQueue.shift();
+  const swipe = { card, direction };
+  undoStack.push(swipe);
   renderDeck();
-  return { card, direction };
+  return swipe;
+}
+
+function undoSwipe() {
+  const swipe = undoStack.pop();
+  if (!swipe) {
+    return;
+  }
+
+  cardQueue.unshift(swipe.card);
+  renderDeck();
 }
 
 swipeButtons.forEach((button) => {
   button.addEventListener('click', () => swipeCard(button.dataset.direction));
 });
+undoButton.addEventListener('click', undoSwipe);
 
 renderDeck();
