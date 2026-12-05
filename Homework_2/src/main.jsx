@@ -5,25 +5,30 @@ import { useState } from 'react';
 import AppealForm from './AppealForm.jsx';
 import { useAppeals } from './useAppeals.js';
 import { useAppealSlaTimer } from './useAppealSlaTimer.js';
+import './styles.css';
 
 const players = [{ id: 'himass', name: 'Himass' }, { id: 'tanvuu', name: 'TanVuu' }];
 
 function DossierLayout() {
   return (
-    <main>
-      <h1>Esports Fair-Play Appeal Tribunal</h1>
-      <nav aria-label="Player dossiers">
+    <main className="app-shell">
+      <header className="page-header">
+        <p className="brand">Fair-play tribunal</p>
+        <h1>Appeal center</h1>
+        <p>Review a player dossier and submit an appeal.</p>
+      </header>
+      <nav className="player-nav" aria-label="Player dossiers">
         {players.map((player) => (
           <NavLink key={player.id} to={`/dossier/${player.id}`}>{player.name}</NavLink>
         ))}
       </nav>
-      <Outlet />
+      <div className="content"><Outlet /></div>
     </main>
   );
 }
 
 function DossierPlaceholder() {
-  return <p>Select a player dossier.</p>;
+  return <section className="welcome"><h2>Choose a player</h2><p>Select Himass or TanVuu to open their dossier and appeal form.</p></section>;
 }
 
 function DossierDetail() {
@@ -32,7 +37,7 @@ function DossierDetail() {
   if (!player) return <p role="alert">404: Player dossier not found.</p>;
 
   return (
-    <section key={player.id}>
+    <section className="dossier" key={player.id}>
       <h2>{player.name}</h2>
       <dl>
         <dt>Player</dt><dd>{player.name}</dd>
@@ -57,7 +62,7 @@ function AppealPanel({ playerId }) {
     finally { setSubmitting(false); }
   }
   return <>
-    <p>Example SLA countdown: {remaining} seconds</p>
+    <p className="timer">Example SLA countdown <strong>{remaining.toLocaleString()} seconds</strong></p>
     <h3>Submit an appeal</h3>
     <AppealForm onSubmit={handleSubmit} submitting={submitting} />
     <p role="status">{submitStatus}</p>
