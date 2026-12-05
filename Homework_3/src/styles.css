@@ -8,4 +8,6 @@ h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 6vw, 4.5rem); margin:
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; }
 .photo-card { margin: 0; overflow: hidden; background: #253d33; border-radius: 8px; }
 .photo-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.photo-card h2 { font-size: 1.15rem; margin: 16px; }
+.photo-card button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.photo-card span { display: block; font-size: 1.15rem; padding: 16px; }
+button:focus-visible { outline: 3px solid #ffe39a; outline-offset: 3px; }
