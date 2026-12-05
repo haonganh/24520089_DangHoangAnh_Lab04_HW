@@ -52,3 +52,26 @@ h1 {
   margin: 1rem 0 0;
   line-height: 1.6;
 }
+
+.swipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.swipe-actions button {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid #c6d1e0;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.swipe-actions button:disabled {
+  color: #637187;
+  background: #e9eef5;
+}

@@ -10,7 +10,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Set up the frontend, define card IDs and display fields, and render the first card from a small ordered fixture.
   - Verify that the deck opens from the normal entry point and fits both narrow and wide viewports.
 
-- [ ] **02 — `feat: process swipes through the card queue`**
+- [x] **02 — `feat: process swipes through the card queue`**
   - Add a shared swipe operation that takes a direction, removes the front card, and produces a record with the card and its direction. Render the next card or the empty-deck state.
   - Verify that successive swipes process cards in order and a swipe on an empty queue leaves state unchanged.
 

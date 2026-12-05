@@ -11,12 +11,20 @@
     <main class="deck">
       <h1>Hẹn hò nhưng không yêu</h1>
 
-      <article class="profile-card" aria-labelledby="profile-name" hidden>
-        <p id="card-position"></p>
-        <h2 id="profile-name"></h2>
-        <p id="profile-city"></p>
-        <p id="profile-bio"></p>
-      </article>
+      <div aria-live="polite">
+        <article class="profile-card" aria-labelledby="profile-name" hidden>
+          <p id="card-position"></p>
+          <h2 id="profile-name"></h2>
+          <p id="profile-city"></p>
+          <p id="profile-bio"></p>
+        </article>
+        <p id="empty-deck" class="profile-card" hidden>Bạn đã xem hết bộ thẻ.</p>
+      </div>
+
+      <div class="swipe-actions">
+        <button type="button" data-direction="left" disabled>Vuốt trái</button>
+        <button type="button" data-direction="right" disabled>Vuốt phải</button>
+      </div>
     </main>
   </body>
 </html>

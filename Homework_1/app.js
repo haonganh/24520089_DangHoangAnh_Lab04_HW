@@ -19,11 +19,14 @@ const cards = [
   },
 ];
 
+const cardQueue = [...cards];
 const cardElement = document.querySelector('.profile-card');
 const cardPosition = document.querySelector('#card-position');
 const profileName = document.querySelector('#profile-name');
 const profileCity = document.querySelector('#profile-city');
 const profileBio = document.querySelector('#profile-bio');
+const emptyDeck = document.querySelector('#empty-deck');
+const swipeButtons = document.querySelectorAll('[data-direction]');
 
 function renderCard(card, position, total) {
   cardElement.dataset.cardId = card.id;
@@ -31,7 +34,35 @@ function renderCard(card, position, total) {
   profileName.textContent = card.name;
   profileCity.textContent = card.city;
   profileBio.textContent = card.bio;
-  cardElement.hidden = false;
 }
 
-renderCard(cards[0], 1, cards.length);
+function renderDeck() {
+  const currentCard = cardQueue[0];
+  const isEmpty = cardQueue.length === 0;
+  cardElement.hidden = isEmpty;
+  emptyDeck.hidden = !isEmpty;
+  swipeButtons.forEach((button) => {
+    button.disabled = isEmpty;
+  });
+
+  if (currentCard) {
+    const position = cards.length - cardQueue.length + 1;
+    renderCard(currentCard, position, cards.length);
+  }
+}
+
+function swipeCard(direction) {
+  if ((direction !== 'left' && direction !== 'right') || cardQueue.length === 0) {
+    return null;
+  }
+
+  const card = cardQueue.shift();
+  renderDeck();
+  return { card, direction };
+}
+
+swipeButtons.forEach((button) => {
+  button.addEventListener('click', () => swipeCard(button.dataset.direction));
+});
+
+renderDeck();
