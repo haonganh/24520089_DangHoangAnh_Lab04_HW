@@ -36,7 +36,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Set up the Express server, read the MongoDB URI from the environment, and connect with Mongoose 8 using `async/await`. Define a model that can preserve queue and undo order for a saved session.
   - Verify that the server starts against a working MongoDB instance and reports a connection failure when the database is unavailable.
 
-- [ ] **08 — `feat: expose endpoints to read and save deck progress`**
+- [x] **08 — `feat: expose endpoints to read and save deck progress`**
   - Implement asynchronous read and save handlers. Validate inputs and distinguish missing progress, invalid input, and database errors.
   - Save a known state and read it back. Check that order is preserved and invalid input leaves the saved state intact.
 
