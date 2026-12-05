@@ -6,7 +6,7 @@ const app = express();
 const port = Number(process.env.PORT ?? 3001);
 const exampleDeadline = Date.now() + 24 * 60 * 60 * 1000;
 app.use(express.json());
-const validSession = (value) => typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value);
+const validSession = (value) => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const profiles = [
   { key: 'linh', name: 'Linh', bio: 'I enjoy exploring bookstores and trying new cafés.' },
   { key: 'minh', name: 'Minh', bio: 'I like weekend hikes and discovering new music.' },
@@ -34,7 +34,14 @@ app.post('/api/swipe', async (req, res) => {
     }
     const swipe = await Swipe.create({ profileId, direction, actionId, sessionId });
     return res.status(201).json(swipe);
-  } catch (error) { return res.status(error.code === 11000 ? 409 : 500).json({ error: 'Could not save swipe.' }); }
+  } catch (error) {
+    if (error.code === 11000) {
+      const existing = await Swipe.findOne({ actionId }).lean();
+      if (existing && existing.sessionId === sessionId && String(existing.profileId) === profileId && existing.direction === direction) return res.json(existing);
+      return res.status(409).json({ error: 'Swipe already exists or action ID conflicts.' });
+    }
+    return res.status(500).json({ error: 'Could not save swipe.' });
+  }
 });
 app.delete('/api/swipe/:actionId', async (req, res) => {
   const { sessionId } = req.query;

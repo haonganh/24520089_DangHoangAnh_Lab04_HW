@@ -12,6 +12,7 @@ const swipeSchema = new mongoose.Schema({
   actionId: { type: String, required: true, unique: true },
   sessionId: { type: String, required: true, index: true },
 }, { timestamps: true });
+swipeSchema.index({ sessionId: 1, profileId: 1 }, { unique: true });
 
 export const Profile = mongoose.model('Profile', profileSchema);
 export const Swipe = mongoose.model('Swipe', swipeSchema);
