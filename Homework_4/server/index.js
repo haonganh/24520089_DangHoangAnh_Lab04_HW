@@ -4,6 +4,7 @@ import { Profile, Swipe } from './models.js';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
+const exampleDeadline = Date.now() + 24 * 60 * 60 * 1000;
 app.use(express.json());
 const validSession = (value) => typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value);
 const profiles = [
@@ -49,6 +50,7 @@ app.delete('/api/swipe/:actionId', async (req, res) => {
 });
 
 app.get('/api/health', (_request, response) => response.json({ status: 'ok' }));
+app.get('/api/sla', (_request, response) => response.json({ serverTime: Date.now(), deadline: exampleDeadline }));
 async function start() {
   if (!process.env.MONGODB_URI) {
     console.error('MONGODB_URI is required.');
