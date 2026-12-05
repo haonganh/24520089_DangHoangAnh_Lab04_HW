@@ -11,3 +11,9 @@ h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 6vw, 4.5rem); margin:
 .photo-card button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .photo-card span { display: block; font-size: 1.15rem; padding: 16px; }
 button:focus-visible { outline: 3px solid #ffe39a; outline-offset: 3px; }
+dialog { width: min(850px, calc(100% - 32px)); max-height: 90vh; border: 1px solid #759488; border-radius: 8px; color: #eaf0ed; background: #1c3028; padding: 20px; }
+dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dialog-header h2 { margin: 0 0 16px; }
+.dialog-header button { color: #152621; background: #b8dbbf; border: 0; border-radius: 4px; padding: 8px 16px; cursor: pointer; }
+.dialog-photo { display: block; max-width: 100%; max-height: 68vh; margin: auto; object-fit: contain; }
