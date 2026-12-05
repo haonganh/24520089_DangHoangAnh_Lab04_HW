@@ -40,6 +40,14 @@ let deckReady = false;
 let sessionId;
 let pendingSave = null;
 let saving = false;
+let loading = false;
+
+window.addEventListener('beforeunload', (event) => {
+  if (saving || pendingSave) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
 
 function renderCard(card, position, total) {
   cardElement.dataset.cardId = card.id;
@@ -200,6 +208,8 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function loadProgress() {
+  if (loading) return;
+  loading = true;
   retryLoad.hidden = true;
   loadStatus.textContent = 'Đang tải tiến độ…';
   try {
@@ -231,6 +241,8 @@ async function loadProgress() {
   } catch {
     loadStatus.textContent = 'Không thể tải tiến độ. Hãy kiểm tra kết nối và thử lại.';
     retryLoad.hidden = false;
+  } finally {
+    loading = false;
   }
 }
 

@@ -7,6 +7,7 @@ const DeckProgress = require('./deck-progress');
 const app = express();
 const frontend = path.resolve(__dirname, '..');
 const port = Number(process.env.PORT ?? 3000);
+const deckCardIds = new Set(['linh', 'minh', 'an']);
 
 app.use(express.json({ limit: '100kb' }));
 
@@ -37,8 +38,9 @@ app.put('/api/progress/:sessionId', async (request, response) => {
     return response.status(400).json({ error: 'Invalid progress.' });
   }
   const cardIds = [...queue, ...undoStack.map((swipe) => swipe.cardId)];
-  if (new Set(cardIds).size !== cardIds.length) {
-    return response.status(400).json({ error: 'Duplicate card ID.' });
+  if (cardIds.length !== deckCardIds.size || new Set(cardIds).size !== cardIds.length ||
+      cardIds.some((id) => !deckCardIds.has(id))) {
+    return response.status(400).json({ error: 'Invalid deck cards.' });
   }
   try {
     const progress = await DeckProgress.findOneAndUpdate(
@@ -78,6 +80,7 @@ async function start() {
 
   try {
     await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+    await DeckProgress.init();
   } catch {
     console.error('Could not connect to MongoDB. Check MONGODB_URI and the database service.');
     process.exitCode = 1;
