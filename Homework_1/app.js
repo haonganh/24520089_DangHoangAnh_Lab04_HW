@@ -29,6 +29,7 @@ const profileBio = document.querySelector('#profile-bio');
 const emptyDeck = document.querySelector('#empty-deck');
 const swipeButtons = document.querySelectorAll('[data-direction]');
 const undoButton = document.querySelector('#undo-swipe');
+const scoreDisplay = document.querySelector('#score');
 const swipeThreshold = 60;
 let activeGesture = null;
 
@@ -38,6 +39,10 @@ function renderCard(card, position, total) {
   profileName.textContent = card.name;
   profileCity.textContent = card.city;
   profileBio.textContent = card.bio;
+}
+
+function calculateScore(swipes) {
+  return swipes.reduce((score, { direction }) => score + (direction === 'right' ? 2 : -1), 0);
 }
 
 function renderDeck() {
@@ -50,6 +55,7 @@ function renderDeck() {
     button.disabled = isEmpty;
   });
   undoButton.disabled = undoStack.length === 0;
+  scoreDisplay.textContent = `Điểm: ${calculateScore(undoStack)}`;
 
   if (currentCard) {
     const position = cards.length - cardQueue.length + 1;

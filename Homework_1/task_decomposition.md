@@ -27,8 +27,9 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Current default: 60 CSS pixels of horizontal movement, with horizontal movement greater than vertical movement.
   - Verify both directions with mouse and touch input. Check that below-threshold and canceled gestures consume zero cards and each completed gesture consumes one.
 
-- [ ] **06 — `feat: derive asymmetric scores from swipe history`**
+- [x] **06 — `feat: derive asymmetric scores from swipe history`**
   - Implement the agreed scoring formula as a pure function of the swipe records still on the undo stack. Render the derived metrics after each state change.
+  - Agreed scoring formula: start at 0, add 2 for each right swipe, and subtract 1 for each left swipe.
   - Verify that the two directions have the expected different effects and undo restores the exact previous score.
 
 - [ ] **07 — `feat: connect Express to MongoDB with Mongoose 8`**
