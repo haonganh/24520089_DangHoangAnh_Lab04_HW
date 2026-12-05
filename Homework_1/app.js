@@ -29,6 +29,8 @@ const profileBio = document.querySelector('#profile-bio');
 const emptyDeck = document.querySelector('#empty-deck');
 const swipeButtons = document.querySelectorAll('[data-direction]');
 const undoButton = document.querySelector('#undo-swipe');
+const swipeThreshold = 60;
+let activeGesture = null;
 
 function renderCard(card, position, total) {
   cardElement.dataset.cardId = card.id;
@@ -39,6 +41,7 @@ function renderCard(card, position, total) {
 }
 
 function renderDeck() {
+  activeGesture = null;
   const currentCard = cardQueue[0];
   const isEmpty = cardQueue.length === 0;
   cardElement.hidden = isEmpty;
@@ -80,6 +83,38 @@ swipeButtons.forEach((button) => {
   button.addEventListener('click', () => swipeCard(button.dataset.direction));
 });
 undoButton.addEventListener('click', undoSwipe);
+
+cardElement.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0 || activeGesture || cardQueue.length === 0) {
+    return;
+  }
+
+  cardElement.setPointerCapture(event.pointerId);
+  activeGesture = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+});
+
+cardElement.addEventListener('pointerup', (event) => {
+  if (activeGesture?.pointerId !== event.pointerId) {
+    return;
+  }
+
+  const horizontal = event.clientX - activeGesture.x;
+  const vertical = event.clientY - activeGesture.y;
+  activeGesture = null;
+
+  if (Math.abs(horizontal) >= swipeThreshold && Math.abs(horizontal) > Math.abs(vertical)) {
+    swipeCard(horizontal < 0 ? 'left' : 'right');
+  }
+});
+
+function cancelGesture(event) {
+  if (activeGesture?.pointerId === event.pointerId) {
+    activeGesture = null;
+  }
+}
+
+cardElement.addEventListener('pointercancel', cancelGesture);
+cardElement.addEventListener('lostpointercapture', cancelGesture);
 
 const swipeKeys = new Map([
   ['ArrowLeft', 'left'],

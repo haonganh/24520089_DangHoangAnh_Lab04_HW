@@ -34,6 +34,11 @@ h1 {
   font-size: 1.75rem;
 }
 
+article.profile-card {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
 #card-position,
 #profile-city {
   color: #4b5f7c;

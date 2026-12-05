@@ -22,8 +22,9 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Map the agreed keys to the shared swipe operation and handle repeated keydown events so a held key does not skip cards.
   - Verify both directions and check that relevant shortcuts respect focus in editable controls.
 
-- [ ] **05 — `feat: connect pointer gestures to swipe actions`**
+- [x] **05 — `feat: connect pointer gestures to swipe actions`**
   - Use Pointer Events to track the gesture and commit a swipe through the same operation when the release meets the agreed threshold. Clear gesture state on cancellation.
+  - Current default: 60 CSS pixels of horizontal movement, with horizontal movement greater than vertical movement.
   - Verify both directions with mouse and touch input. Check that below-threshold and canceled gestures consume zero cards and each completed gesture consumes one.
 
 - [ ] **06 — `feat: derive asymmetric scores from swipe history`**
