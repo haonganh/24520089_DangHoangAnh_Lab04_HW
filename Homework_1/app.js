@@ -32,9 +32,14 @@ const undoButton = document.querySelector('#undo-swipe');
 const scoreDisplay = document.querySelector('#score');
 const loadStatus = document.querySelector('#load-status');
 const retryLoad = document.querySelector('#retry-load');
+const saveStatus = document.querySelector('#save-status');
+const retrySave = document.querySelector('#retry-save');
 const swipeThreshold = 60;
 let activeGesture = null;
 let deckReady = false;
+let sessionId;
+let pendingSave = null;
+let saving = false;
 
 function renderCard(card, position, total) {
   cardElement.dataset.cardId = card.id;
@@ -75,6 +80,7 @@ function swipeCard(direction) {
   const swipe = { card, direction };
   undoStack.push(swipe);
   renderDeck();
+  saveProgress();
   return swipe;
 }
 
@@ -89,7 +95,46 @@ function undoSwipe() {
 
   cardQueue.unshift(swipe.card);
   renderDeck();
+  saveProgress();
 }
+
+function saveProgress() {
+  pendingSave = {
+    queue: cardQueue.map((card) => card.id),
+    undoStack: undoStack.map(({ card, direction }) => ({ cardId: card.id, direction })),
+  };
+  flushSaves();
+}
+
+async function flushSaves() {
+  if (saving || !pendingSave) return;
+  saving = true;
+  retrySave.hidden = true;
+  saveStatus.textContent = 'Đang lưu tiến độ…';
+
+  while (pendingSave) {
+    const snapshot = pendingSave;
+    pendingSave = null;
+    try {
+      const response = await fetch(`/api/progress/${encodeURIComponent(sessionId)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(snapshot),
+      });
+      if (!response.ok) throw new Error('Save failed');
+    } catch {
+      pendingSave = pendingSave ?? snapshot;
+      saveStatus.textContent = 'Không thể lưu tiến độ. Hãy kiểm tra kết nối và thử lại.';
+      retrySave.hidden = false;
+      saving = false;
+      return;
+    }
+  }
+  saveStatus.textContent = 'Đã lưu tiến độ.';
+  saving = false;
+}
+
+retrySave.addEventListener('click', flushSaves);
 
 swipeButtons.forEach((button) => {
   button.addEventListener('click', () => swipeCard(button.dataset.direction));
@@ -158,7 +203,7 @@ async function loadProgress() {
   retryLoad.hidden = true;
   loadStatus.textContent = 'Đang tải tiến độ…';
   try {
-    let sessionId = localStorage.getItem('homework1-session-id');
+    sessionId = localStorage.getItem('homework1-session-id');
     if (!sessionId) {
       sessionId = crypto.randomUUID();
       localStorage.setItem('homework1-session-id', sessionId);

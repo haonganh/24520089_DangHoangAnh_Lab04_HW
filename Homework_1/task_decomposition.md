@@ -44,7 +44,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Load the session from the API, rebuild the queue and undo stack, and derive the score. Use the initial deck for a new session and surface load failures so users can distinguish them from a fresh session.
   - Verify an existing session, a new session, and a failed load.
 
-- [ ] **10 — `feat: persist progress after swipes and undo`**
+- [x] **10 — `feat: persist progress after swipes and undo`**
   - Save state after successful actions. Keep writes in order so earlier progress cannot overwrite later progress, and show a save error when synchronization fails.
   - Swipe and undo rapidly, then reload after the saves finish. Verify the next card, undo order, and score. Repeat with the API unavailable to check error feedback.
 
