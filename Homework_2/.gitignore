@@ -1,3 +1,5 @@
 node_modules/
 dist/
 .env
+server/appeals.json
+server/appeals.json.tmp
