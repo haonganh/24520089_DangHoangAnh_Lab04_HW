@@ -3,7 +3,7 @@
 ## Collaboration
 
 - Read the assignment images, `task_decompositon.md`, and relevant project files before making changes. Follow the student's latest instructions and explain important decisions in Vietnamese when reporting progress.
-- Work on one planned commit at a time. Verify it, make the requested local commit, and wait for the student's review before beginning the next item. Adjust the plan when the student changes the scope.
+- Work on one planned commit at a time. Verify it, create a local commit, and push it as the student requested. Adjust the plan when the student changes the scope.
 - Separate confirmed requirements from assumptions. Ask for grading-sensitive missing details such as case facts, form rules, SLA deadline, persistence requirements, and endpoint contracts before treating them as fixed requirements.
 - Do not use the Anthropic design skill for this assignment. Keep changes focused on the requested task and preserve the student's existing work.
 
@@ -25,4 +25,4 @@
 ## Git
 
 - Inspect status and the relevant diff before staging. Stage only files for the current task and preserve unrelated changes.
-- Create local commits when requested. Never push to GitHub unless the student explicitly requests it. Ask before discarding existing work or rewriting history unless that specific action has already been authorized.
+- Create and push commits as requested by the student. Ask before discarding existing work or rewriting history unless that specific action has already been authorized.

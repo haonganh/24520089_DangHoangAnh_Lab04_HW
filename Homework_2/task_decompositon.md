@@ -1,6 +1,6 @@
 # Homework 2 Task Decomposition
 
-Build the **Full-Stack Esports Fair-Play Appeal Tribunal** for the Himass and TanVuu case study. Work through the following small commits in order. Each item includes a verification check. Commit each completed item separately and wait for the student's review before continuing.
+Build the **Full-Stack Esports Fair-Play Appeal Tribunal** for the Himass and TanVuu case study. Work through the following small commits in order. Each item includes a verification check. Commit and push each completed item separately.
 
 The supplied images do not define the case facts, appeal fields, validation rules, SLA deadline or starting point, submission workflow, database, and exact mapping between the forum examples and the tribunal. Consult the full assignment or confirm grading-sensitive details before implementing them. Do not invent case facts. Treat the slides' routing, form, accessibility, and request-handling examples as code contracts to adapt to the tribunal.
 
