@@ -81,4 +81,30 @@ swipeButtons.forEach((button) => {
 });
 undoButton.addEventListener('click', undoSwipe);
 
+const swipeKeys = new Map([
+  ['ArrowLeft', 'left'],
+  ['ArrowRight', 'right'],
+]);
+
+document.addEventListener('keydown', (event) => {
+  const direction = swipeKeys.get(event.key);
+  if (!direction || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+    return;
+  }
+
+  const target = event.target;
+  if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select'))) {
+    return;
+  }
+
+  if (cardQueue.length === 0) {
+    return;
+  }
+
+  event.preventDefault();
+  if (!event.repeat) {
+    swipeCard(direction);
+  }
+});
+
 renderDeck();

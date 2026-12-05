@@ -18,7 +18,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Push each successful swipe record onto a dedicated stack. Wire the undo control to pop the latest record and return its card to the front of the queue.
   - Swipe A, then B. Verify that undo restores B first, then A, and that another undo leaves the restored queue unchanged.
 
-- [ ] **04 — `feat: connect keyboard input to swipe actions`**
+- [x] **04 — `feat: connect keyboard input to swipe actions`**
   - Map the agreed keys to the shared swipe operation and handle repeated keydown events so a held key does not skip cards.
   - Verify both directions and check that relevant shortcuts respect focus in editable controls.
 
