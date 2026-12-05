@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #1d2940;
+  background: #f2f5fa;
+}
+
+body {
+  margin: 0;
+}
+
+.deck {
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.profile-card {
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid #c6d1e0;
+  border-radius: 0.75rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.profile-card h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+#card-position,
+#profile-city {
+  color: #4b5f7c;
+  font-size: 0.875rem;
+}
+
+#card-position {
+  margin: 0 0 0.75rem;
+}
+
+#profile-city {
+  margin: 0.25rem 0 0;
+}
+
+#profile-bio {
+  margin: 1rem 0 0;
+  line-height: 1.6;
+}

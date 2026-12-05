@@ -6,7 +6,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
 
 ## Implementation commits
 
-- [ ] **01 — `feat: render the initial card deck`**
+- [x] **01 — `feat: render the initial card deck`**
   - Set up the frontend, define card IDs and display fields, and render the first card from a small ordered fixture.
   - Verify that the deck opens from the normal entry point and fits both narrow and wide viewports.
 
