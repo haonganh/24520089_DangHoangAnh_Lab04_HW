@@ -30,8 +30,11 @@ const emptyDeck = document.querySelector('#empty-deck');
 const swipeButtons = document.querySelectorAll('[data-direction]');
 const undoButton = document.querySelector('#undo-swipe');
 const scoreDisplay = document.querySelector('#score');
+const loadStatus = document.querySelector('#load-status');
+const retryLoad = document.querySelector('#retry-load');
 const swipeThreshold = 60;
 let activeGesture = null;
+let deckReady = false;
 
 function renderCard(card, position, total) {
   cardElement.dataset.cardId = card.id;
@@ -64,7 +67,7 @@ function renderDeck() {
 }
 
 function swipeCard(direction) {
-  if ((direction !== 'left' && direction !== 'right') || cardQueue.length === 0) {
+  if (!deckReady || (direction !== 'left' && direction !== 'right') || cardQueue.length === 0) {
     return null;
   }
 
@@ -76,6 +79,9 @@ function swipeCard(direction) {
 }
 
 function undoSwipe() {
+  if (!deckReady) {
+    return;
+  }
   const swipe = undoStack.pop();
   if (!swipe) {
     return;
@@ -91,7 +97,7 @@ swipeButtons.forEach((button) => {
 undoButton.addEventListener('click', undoSwipe);
 
 cardElement.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || event.button !== 0 || activeGesture || cardQueue.length === 0) {
+  if (!deckReady || !event.isPrimary || event.button !== 0 || activeGesture || cardQueue.length === 0) {
     return;
   }
 
@@ -138,7 +144,7 @@ document.addEventListener('keydown', (event) => {
     return;
   }
 
-  if (cardQueue.length === 0) {
+  if (!deckReady || cardQueue.length === 0) {
     return;
   }
 
@@ -148,4 +154,40 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-renderDeck();
+async function loadProgress() {
+  retryLoad.hidden = true;
+  loadStatus.textContent = 'Đang tải tiến độ…';
+  try {
+    let sessionId = localStorage.getItem('homework1-session-id');
+    if (!sessionId) {
+      sessionId = crypto.randomUUID();
+      localStorage.setItem('homework1-session-id', sessionId);
+    }
+    const response = await fetch(`/api/progress/${encodeURIComponent(sessionId)}`);
+    if (response.status !== 404) {
+      if (!response.ok) throw new Error('Could not load progress');
+      const progress = await response.json();
+      if (!Array.isArray(progress.queue) || !Array.isArray(progress.undoStack)) throw new Error('Invalid progress');
+      const byId = new Map(cards.map((card) => [card.id, card]));
+      const ids = [...progress.queue, ...progress.undoStack.map((swipe) => swipe?.cardId)];
+      if (ids.length !== cards.length || new Set(ids).size !== cards.length ||
+          ids.some((id) => !byId.has(id)) ||
+          progress.undoStack.some((swipe) => !['left', 'right'].includes(swipe.direction))) {
+        throw new Error('Invalid progress');
+      }
+      cardQueue.splice(0, cardQueue.length, ...progress.queue.map((id) => byId.get(id)));
+      undoStack.splice(0, undoStack.length, ...progress.undoStack.map((swipe) => ({
+        card: byId.get(swipe.cardId), direction: swipe.direction,
+      })));
+    }
+    deckReady = true;
+    loadStatus.textContent = '';
+    renderDeck();
+  } catch {
+    loadStatus.textContent = 'Không thể tải tiến độ. Hãy kiểm tra kết nối và thử lại.';
+    retryLoad.hidden = false;
+  }
+}
+
+retryLoad.addEventListener('click', loadProgress);
+loadProgress();

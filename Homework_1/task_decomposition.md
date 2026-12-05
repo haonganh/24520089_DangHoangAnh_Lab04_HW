@@ -40,7 +40,7 @@ Work through the commits in order. Each entry gives a suggested commit message, 
   - Implement asynchronous read and save handlers. Validate inputs and distinguish missing progress, invalid input, and database errors.
   - Save a known state and read it back. Check that order is preserved and invalid input leaves the saved state intact.
 
-- [ ] **09 — `feat: restore saved progress when the deck opens`**
+- [x] **09 — `feat: restore saved progress when the deck opens`**
   - Load the session from the API, rebuild the queue and undo stack, and derive the score. Use the initial deck for a new session and surface load failures so users can distinguish them from a fresh session.
   - Verify an existing session, a new session, and a failed load.
 
